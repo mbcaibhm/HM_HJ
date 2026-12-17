@@ -1,14 +1,14 @@
 using Unity.Netcode;
 using UnityEngine;
 
-namespace SpaceCoopPrototype.Ikaruga
+namespace SpaceCoopPrototype.Flight
 {
     /// <summary>
     /// Spawns polarity enemy waves and Debris Slalom obstacles ahead of GameplayFrame.
     /// Ensures enemies and debris spawn on separate Y lanes so they never pass through each other.
     /// Pauses spawning during Camera Event transitions so camera work stays clean.
     /// </summary>
-    public class IkarugaDirector : NetworkBehaviour
+    public class FlightDirector : NetworkBehaviour
     {
         [SerializeField] private GameObject enemyPrefab;
         [SerializeField] private GameObject debrisPrefab;
@@ -29,13 +29,13 @@ namespace SpaceCoopPrototype.Ikaruga
 
         private void Update()
         {
-            if (!IsServer || IkarugaRailController.Instance == null) return;
+            if (!IsServer || FlightRailController.Instance == null) return;
 
             // Do not spawn enemies or obstacles during special Camera Event transitions.
-            if (IkarugaRailController.Instance.IsInCameraEvent) return;
+            if (FlightRailController.Instance.IsInCameraEvent) return;
 
-            Transform frame = IkarugaRailController.Instance.GameplayFrame;
-            RailViewMode mode = IkarugaRailController.Instance.CurrentViewMode;
+            Transform frame = FlightRailController.Instance.GameplayFrame;
+            RailViewMode mode = FlightRailController.Instance.CurrentViewMode;
 
             _enemyTimer -= Time.deltaTime;
             if (_enemyTimer <= 0f && enemyPrefab != null)
@@ -48,7 +48,7 @@ namespace SpaceCoopPrototype.Ikaruga
             _debrisTimer -= Time.deltaTime;
             if (_debrisTimer <= 0f && debrisPrefab != null)
             {
-                bool isDebrisSlalom = IkarugaRailController.Instance.CurrentSectionIndex.Value == 2;
+                bool isDebrisSlalom = FlightRailController.Instance.CurrentSectionIndex.Value == 2;
                 _debrisTimer = isDebrisSlalom ? 2.2f : 3.4f;
                 SpawnDebrisCluster(frame, isDebrisSlalom ? 3 : 2);
             }
@@ -70,7 +70,7 @@ namespace SpaceCoopPrototype.Ikaruga
 
                 if (avoidDebris)
                 {
-                    foreach (var d in FindObjectsByType<IkarugaDebrisObstacle>(FindObjectsSortMode.None))
+                    foreach (var d in FindObjectsByType<FlightDebrisObstacle>(FindObjectsSortMode.None))
                     {
                         float dy = frame.InverseTransformPoint(d.transform.position).y;
                         minDist = Mathf.Min(minDist, Mathf.Abs(candidate - dy));
@@ -78,7 +78,7 @@ namespace SpaceCoopPrototype.Ikaruga
                 }
                 else
                 {
-                    foreach (var e in FindObjectsByType<IkarugaEnemy>(FindObjectsSortMode.None))
+                    foreach (var e in FindObjectsByType<FlightEnemy>(FindObjectsSortMode.None))
                     {
                         float ey = frame.InverseTransformPoint(e.transform.position).y;
                         minDist = Mathf.Min(minDist, Mathf.Abs(candidate - ey));
@@ -112,7 +112,7 @@ namespace SpaceCoopPrototype.Ikaruga
             obj.GetComponent<NetworkObject>().Spawn(true);
 
             Polarity pol = Random.value < 0.5f ? Polarity.Cyan : Polarity.Orange;
-            obj.GetComponent<IkarugaEnemy>().Configure(pol, 40, 7f, projPrefab, powerUpPrefab);
+            obj.GetComponent<FlightEnemy>().Configure(pol, 40, 7f, projPrefab, powerUpPrefab);
         }
 
         private void SpawnDebrisCluster(Transform frame, int count)
@@ -141,7 +141,7 @@ namespace SpaceCoopPrototype.Ikaruga
                 obj.transform.localScale = Vector3.one * Random.Range(0.75f, 1.55f);
                 obj.GetComponent<NetworkObject>().Spawn(true);
 
-                if (obj.TryGetComponent<IkarugaDebrisObstacle>(out var debris))
+                if (obj.TryGetComponent<FlightDebrisObstacle>(out var debris))
                 {
                     debris.SetDriftSpeed(Random.Range(3.8f, 5.4f));
                 }

@@ -17,7 +17,7 @@ GameObject:
   - component: {fileID: 4603155884939893605}
   - component: {fileID: 3402701599641207509}
   m_Layer: 8
-  m_Name: IkarugaDebris
+  m_Name: FlightDebris
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

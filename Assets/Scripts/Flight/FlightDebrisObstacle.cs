@@ -1,13 +1,13 @@
 using Unity.Netcode;
 using UnityEngine;
 
-namespace SpaceCoopPrototype.Ikaruga
+namespace SpaceCoopPrototype.Flight
 {
     /// <summary>
     /// Large rotating space debris obstacle that players must dodge in Back-View slalom sections
     /// or blast apart with heavy fire.
     /// </summary>
-    public class IkarugaDebrisObstacle : NetworkBehaviour
+    public class FlightDebrisObstacle : NetworkBehaviour
     {
         [SerializeField] private int health = 120;
         [SerializeField] private float driftSpeed = 4.5f;
@@ -91,9 +91,9 @@ namespace SpaceCoopPrototype.Ikaruga
 
             if (!IsServer || !IsSpawned || _despawned) return;
 
-            if (IkarugaRailController.Instance != null)
+            if (FlightRailController.Instance != null)
             {
-                Transform frame = IkarugaRailController.Instance.GameplayFrame;
+                Transform frame = FlightRailController.Instance.GameplayFrame;
                 Vector3 localPos = frame.InverseTransformPoint(transform.position);
                 localPos.x = 0f;
                 localPos.z -= driftSpeed * Time.deltaTime;
@@ -125,7 +125,7 @@ namespace SpaceCoopPrototype.Ikaruga
         private void OnTriggerEnter(Collider other)
         {
             if (!IsServer || !IsSpawned || _despawned) return;
-            if (other.TryGetComponent<IkarugaPlayer>(out var player))
+            if (other.TryGetComponent<FlightPlayer>(out var player))
             {
                 player.TakeDamage(30);
             }

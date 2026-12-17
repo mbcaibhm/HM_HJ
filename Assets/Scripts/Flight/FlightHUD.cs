@@ -2,14 +2,14 @@ using System;
 using Unity.Netcode;
 using UnityEngine;
 
-namespace SpaceCoopPrototype.Ikaruga
+namespace SpaceCoopPrototype.Flight
 {
     /// <summary>
     /// Bottom gauge HUD for SampleScene_ikaruga:
     /// - Solo (1P): centered bottom bar
     /// - Multiplayer (2P): P1 on bottom-left, P2 on bottom-right
     /// </summary>
-    public class IkarugaHUD : MonoBehaviour
+    public class FlightHUD : MonoBehaviour
     {
         private Texture2D _whiteTex;
 
@@ -24,13 +24,13 @@ namespace SpaceCoopPrototype.Ikaruga
         {
             if (NetworkManager.Singleton == null || !NetworkManager.Singleton.IsListening) return;
 
-            var players = FindObjectsByType<IkarugaPlayer>(FindObjectsSortMode.None);
+            var players = FindObjectsByType<FlightPlayer>(FindObjectsSortMode.None);
             if (players == null || players.Length == 0) return;
 
             Array.Sort(players, (a, b) => a.OwnerClientId.CompareTo(b.OwnerClientId));
 
             // Top-center current section banner
-            string section = IkarugaRailController.Instance != null ? IkarugaRailController.Instance.CurrentSectionName : "Space";
+            string section = FlightRailController.Instance != null ? FlightRailController.Instance.CurrentSectionName : "Space";
             var topStyle = new GUIStyle(GUI.skin.box) { alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold };
             GUI.Box(new Rect((Screen.width - 280f) * 0.5f, 12f, 280f, 28f), section, topStyle);
 
@@ -52,7 +52,7 @@ namespace SpaceCoopPrototype.Ikaruga
             }
         }
 
-        private void DrawPlayerPanel(IkarugaPlayer player, Rect panelRect, string slotName)
+        private void DrawPlayerPanel(FlightPlayer player, Rect panelRect, string slotName)
         {
             GUI.color = new Color(0.04f, 0.07f, 0.14f, 0.88f);
             GUI.DrawTexture(panelRect, _whiteTex);

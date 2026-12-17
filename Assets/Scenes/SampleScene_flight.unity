@@ -1038,7 +1038,7 @@ GameObject:
   - component: {fileID: 1295718129}
   - component: {fileID: 1295718128}
   m_Layer: 0
-  m_Name: IkarugaSessionManager
+  m_Name: FlightSessionManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3616,7 +3616,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1651728121}
   m_Layer: 0
-  m_Name: _IkarugaPrototype
+  m_Name: _FlightPrototype
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

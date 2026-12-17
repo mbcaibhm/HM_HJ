@@ -2,7 +2,7 @@ using System;
 using Unity.Netcode;
 using UnityEngine;
 
-namespace SpaceCoopPrototype.Ikaruga
+namespace SpaceCoopPrototype.Flight
 {
     public enum RailViewMode
     {
@@ -28,9 +28,9 @@ namespace SpaceCoopPrototype.Ikaruga
     /// the player always stays on the left of the screen and enemies always enter from the right,
     /// while the 3D space background sweeps and tilts dynamically during Camera Events.
     /// </summary>
-    public class IkarugaRailController : NetworkBehaviour
+    public class FlightRailController : NetworkBehaviour
     {
-        public static IkarugaRailController Instance { get; private set; }
+        public static FlightRailController Instance { get; private set; }
 
         [SerializeField] private Transform cameraTransform;
         [SerializeField] private Transform gameplayFrame;

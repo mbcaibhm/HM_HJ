@@ -28,6 +28,7 @@
   <Project Path="Unity.Services.Core.Cli.csproj" />
   <Project Path="Unity.Netcode.GameObjects.Editor.csproj" />
   <Project Path="Unity.Services.Multiplayer.Server.csproj" />
+  <Project Path="Assembly-CSharp.csproj" />
   <Project Path="Unity.Rider.Editor.csproj" />
   <Project Path="Unity.AI.Navigation.Updater.csproj" />
   <Project Path="Unity.VisualScripting.State.Editor.csproj" />
@@ -63,7 +64,6 @@
   <Project Path="Unity.Netcode.GameObjects.Editor.CodeGen.csproj" />
   <Project Path="Unity.Services.Multiplayer.Editor.csproj" />
   <Project Path="Unity.Services.DeploymentApi.csproj" />
-  <Project Path="Assembly-CSharp.csproj" />
   <Project Path="Unity.Pipeline.CodeGen.csproj" />
   <Project Path="Unity.Services.Core.Registration.csproj" />
   <Project Path="Unity.Services.Deployment.Cli.csproj" />

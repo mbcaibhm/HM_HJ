@@ -1,4 +1,3 @@
-using SpaceCoopPrototype.Ikaruga;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -45,9 +44,9 @@ namespace SpaceCoopPrototype.Flight
         {
             if (!IsServer || !IsSpawned || _despawned) return;
 
-            if (IkarugaRailController.Instance != null)
+            if (FlightRailController.Instance != null)
             {
-                Transform frame = IkarugaRailController.Instance.GameplayFrame;
+                Transform frame = FlightRailController.Instance.GameplayFrame;
                 Vector3 localPos = frame.InverseTransformPoint(transform.position);
                 localPos.x = 0f;
                 localPos.z -= driftSpeed * Time.deltaTime;
@@ -73,15 +72,6 @@ namespace SpaceCoopPrototype.Flight
                     flightPlayer.ApplyUpgrade();
                 else
                     flightPlayer.AddCharge(35f);
-
-                SafeDespawn();
-            }
-            else if (other.TryGetComponent<IkarugaPlayer>(out var ikarugaPlayer))
-            {
-                if ((PowerUpType)Kind.Value == PowerUpType.MissileUpgrade)
-                    ikarugaPlayer.ApplyUpgrade();
-                else
-                    ikarugaPlayer.AddCharge(35f);
 
                 SafeDespawn();
             }
